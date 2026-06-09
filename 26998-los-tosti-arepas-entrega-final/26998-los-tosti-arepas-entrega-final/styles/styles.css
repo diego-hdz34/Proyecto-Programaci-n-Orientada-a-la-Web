@@ -1,0 +1,2924 @@
+#first-game-screen {
+  display: none;
+}
+
+#checkbox-jugar:checked ~ #first-game-screen {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+}
+
+#checkbox-jugar:checked ~ #start-screen {
+  display: none;
+}
+
+#checkbox-jugar {
+  display: none;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-400px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+#join-server {
+  margin-top: 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+#join-server button {
+  background-color: #ffbf00;
+  color: #fff;
+  padding: 7px 15px;
+  font-size: 1rem;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-family: "luminari", fantasy;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+  transition: transform 0.2s ease, background-color 0.3s ease;
+}
+
+
+
+#start-screen {
+  background: linear-gradient(to bottom, #fff3cd, #ffeeba);
+  background-size: cover;
+  background-position: center;
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  animation: fadeIn 2s ease-in-out;
+}
+
+#start-screen-title {
+  font-size: 4rem;
+  color: #6c3e00;
+  text-shadow: 2px 2px 5px #fff;
+  margin-bottom: 40px;
+  font-family: "Luminari", fantasy;
+  font-style: italic;
+  animation: rebote 1.5s ease-in-out infinite, cambiarColor 1s infinite alternate;
+}
+
+@keyframes rebote {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-15px);
+  }
+}
+
+@keyframes cambiarColor {
+  0% {
+    color: #6c3e00;
+    text-shadow: 2px 2px 5px #fff;
+  }
+  100% {
+    color: #ff9900;
+    text-shadow: 2px 2px 10px #ffdd99;
+  }
+}
+
+#start-button {
+  background-color: #ffbf00;
+  color: #fff;
+  padding: 15px 30px;
+  font-size: 1.5rem;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-family: "luminari", fantasy;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+  transition: transform 0.2s ease, background-color 0.3s ease;
+}
+
+#start-button:hover {
+  background-color: #ff9900;
+  transform: scale(1.05);
+}
+
+h1,
+h2 {
+  text-align: center;
+  font-family: "Luminari";
+}
+
+body {
+  margin: 0;
+  box-sizing: border-box;
+}
+
+header {
+    background-color: #fff3cd;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 10px;
+    border-bottom: 2px solid #6c3e00;
+    text-align: center;
+    font-weight: bold;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr); 
+    grid-template-rows: auto auto; /* crear dos filas */
+    gap: 10px; 
+    padding-bottom: 15px; 
+}
+
+#order-station {
+  display: grid;
+  grid-template-columns: 80% 20%;
+  grid-template-rows: auto 1fr;
+}
+
+#order-box {
+  background-image: url('../images/restaurante.jpg.png');
+  background-size: contain;
+  background-position: bottom center; 
+  background-repeat: no-repeat;
+  background-color: #fff8dc;
+  padding: 0 20px 0 20px; 
+  border-radius: 12px;
+  box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+  grid-column: span 6;
+  min-height: 500px; 
+  display: flex;
+  flex-direction: row;
+  /* justify-content: flex-end;  */
+  position: relative;
+  overflow: hidden;
+}
+
+#order-box::after {
+  content: "";
+  display: block;
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 40px; 
+  background: linear-gradient(to top, #fff8dc 80%, transparent);
+  z-index: 1;
+  pointer-events: none;
+}
+
+#order-box h1 {
+  font-size: 2.5rem;
+  text-align: center;
+  margin-bottom: 20px;
+  color: #6c3e00;
+
+}
+
+#order-preview {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 10;
+  gap: 10px;
+  background-color: rgba(255, 255, 255, 0.8);
+  padding: 15px;
+  border-radius: 0 0 10px 0;
+  box-shadow: 5px 5px 15px rgba(0, 0, 0, 0.1);
+  max-width: 130px;
+  max-height: auto;
+}
+
+#order-preview img {
+  max-width: 60px;
+  max-height: auto;
+  display: none;
+}
+
+#order-preview p {
+  display: none;
+  letter-spacing: 3px;
+}
+
+#order-preview h1 {
+  font-family: "Open Sans", sans-serif;
+}
+
+#order-station-row {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 40px;
+  /* width: 100%; */
+  margin-bottom: 0;
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 2;
+  padding-bottom: 20px; 
+}
+
+#boton-despachar {
+  display: block; 
+  margin-top: 15px; 
+  padding: 10px 15px;
+  border: none;
+  border-radius: 8px;
+  background-color: #f44336; 
+  color: white;
+  font-weight: bold;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+
+#order-preview #boton-despachar:hover {
+  background-color: #d32f2f; 
+  transform: translateY(-2px); 
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+#order-preview #boton-despachar:active {
+  background-color: #c62828; 
+  transform: translateY(0);
+}
+
+#chef,
+#lista-clientes,
+#tienda {
+  background: transparent; 
+  border-radius: 8px;
+  padding: 15px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+#mensaje-cola-vacia {
+  font-size: 1.5rem; 
+  font-weight: bold; 
+  color: #ff9900; 
+  text-align: center; 
+  margin-top: 20px; 
+  padding: 15px; 
+  border: 2px #ffbf00; 
+  border-radius: 10px;
+  background-color: #fffbe6;
+  box-shadow: 0 4px 8px rgba(255, 191, 0, 0.2); 
+}
+
+.cliente {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  min-width: 150px;
+  max-width: 150px;
+  min-height: 210px;
+  box-sizing: border-box;
+  padding: 10px;
+  border-radius: 6px;
+  background-color: transparent;
+  animation: clienteEntrada 0.6s ease-out;
+}
+
+.lista-clientes img {
+  width: 90px;
+  height: auto;
+  object-fit: contain;
+}
+
+.lista-clientes {
+  min-width: 520px;
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-start;
+  gap: 35px; /* Espacio entre los clientes */
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.barra-de-espera {
+  width: 80%;
+  height: 10px;
+  background-color: #eee;
+  border-radius: 5px;
+  margin-top: 10px;
+  overflow: hidden;
+  border: 1px solid #ccc;
+  margin-bottom: 10px;
+}
+
+.relleno-barra-de-espera {
+  height: 100%;
+  background-color: #4caf50;
+  width: 100%;
+  transition: width 0.1s linear;
+}
+
+.boton-pedido {
+  padding: 8px 12px;
+  border: none;
+  background-color: #ffbf00;
+  color: white;
+  font-weight: bold;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  animation: botonPedidoClick 0.2s ease-in-out;
+}
+
+.boton-pedido:hover {
+  background-color: #ff9900;
+}
+
+.boton-pedido:active {
+  animation: botonPedidoClick 0.2s ease-in-out;
+}
+
+.boton-pedido.pedido-tomado {
+  animation: pedidoTomado 1s ease-in-out;
+}
+
+main {
+  position: relative;
+  min-height: 100%; /* o el alto que necesites */
+  box-sizing: border-box;
+  padding-bottom: 120px; /* Así todo el contenido evita el footer */
+}
+
+
+.station {
+  box-sizing: border-box;
+  display: none;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1;
+  border: 1px solid black;
+  background: transparent;
+}
+
+.button-checkbox {
+  display: none;
+}
+
+.order-button {
+  border-style: solid;
+}
+
+main {
+  display: block;
+}
+
+/* Show only the order station initially */
+#order-station {
+  display: block;
+}
+
+/* Muestra solo la estación correspondiente cuando el radio está seleccionado */
+#order-checkbox:checked ~ main #order-station,
+#masa-checkbox:checked ~ main #masa-station,
+#cook-checkbox:checked ~ main #cocina-station,
+#filling-checkbox:checked ~ main #relleno-station,
+#register-checkbox:checked ~ main #registro-station,
+#arepa-x-checkbox:checked ~ main #arepa-x-station,
+#tienda-checkbox:checked ~ main #tienda-station {
+  display: block;
+  z-index: 2;
+}
+
+footer {
+  margin-top: 20px;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  background: linear-gradient(to top, #fff3cd 80%, transparent);
+  z-index: 100;
+  padding: 10px 0 20px 0;
+  border-top: 2px solid #ffbf00;
+}
+
+.button-box {
+  display: flex;
+  gap: 18px;
+}
+
+.order-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 110px;
+  min-height: 48px;
+  padding: 0 24px;
+  border: none;
+  border-radius: 30px;
+  background: linear-gradient(90deg, #ffbf00 60%, #ffeeba 100%);
+  color: #6c3e00;
+  font-family: "Luminari", fantasy;
+  font-size: 1.2rem;
+  font-weight: bold;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  cursor: pointer;
+  transition: background 0.3s, transform 0.2s;
+  outline: none;
+  margin: 0;
+}
+
+.order-button:hover,
+.order-button:focus {
+  background: linear-gradient(90deg, #ff9900 60%, #fff3cd 100%);
+  color: #fff;
+  transform: scale(1.08);
+}
+
+#pause-button {
+  background: #fff3cd;
+  color: #ff9900;
+  border: 2px solid #ffbf00;
+  min-width: 48px;
+  min-height: 48px;
+  border-radius: 50%;
+  font-size: 1.3rem;
+  margin-right: 10px;
+  transition: background 0.3s, color 0.3s, transform 0.2s;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(255, 191, 0, 0.2);
+}
+
+#pause-button:hover {
+  background: #ffbf00;
+  color: #fff;
+  transform: scale(1.1);
+  box-shadow: 0 4px 12px rgba(255, 191, 0, 0.4);
+}
+
+#pause-button.pausado {
+  animation: pausaActiva 1s infinite;
+  background: #ff5722;
+  color: white;
+  border-color: #ff5722;
+}
+
+/* Resalta el botón activo según el radio seleccionado */
+#order-checkbox:checked ~ footer #botones-inferiores label[for="order-checkbox"],
+#masa-checkbox:checked ~ footer #botones-inferiores label[for="masa-checkbox"],
+#cook-checkbox:checked ~ footer #botones-inferiores label[for="cook-checkbox"],
+#filling-checkbox:checked ~ footer #botones-inferiores label[for="filling-checkbox"],
+#register-checkbox:checked ~ footer #botones-inferiores label[for="register-checkbox"],
+#arepa-x-checkbox:checked ~ footer #botones-inferiores label[for="arepa-x-checkbox"],
+#tienda-checkbox:checked ~ footer #botones-inferiores label[for="tienda-checkbox"] {
+  background: linear-gradient(90deg, #ff9900 60%, #ffeeba 100%);
+  color: #fff;
+  transform: scale(1.15);
+  box-shadow: 0 4px 16px rgba(255, 191, 0, 0.3);
+  border: 2px solid #ff9900;
+  z-index: 101;
+}
+
+/* Tienda Station Styles */
+#tienda-station {
+  background-color: #fff8dc;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+  padding-bottom: 120px;
+}
+
+#tienda-station h1 {
+  font-size: 2.5rem;
+  text-align: center;
+  margin-bottom: 20px;
+  color: #6c3e00;
+  font-family: "Luminari", fantasy;
+  text-shadow: 2px 2px 4px rgba(255, 255, 255, 0.8);
+}
+
+#tienda-station h2 {
+  color: #ff9900;
+  font-family: "Luminari", fantasy;
+  margin-bottom: 15px;
+  font-size: 1.8rem;
+  text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.2);
+  text-align: center;
+}
+
+#tienda-station img {
+  width: 100px;
+  height: auto;
+  object-fit: contain;
+  margin-bottom: 20px;
+}
+
+#tienda-station p {
+  color: #bf9106;
+}
+
+#puerta-tienda {
+  display: block;
+  width: 88%;
+  margin: 20px auto 0 auto;
+  margin-top: 32px;
+  text-align: center;
+  font-size: 1.3rem;
+}
+
+/* Estilos del carrito */
+#carrito-container {
+  background: linear-gradient(135deg, #fffdf0 0%, #fff8e1 100%);
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 30px;
+  box-shadow: 0 4px 15px rgba(255, 191, 0, 0.15);
+  border: 2px solid #ffbf00;
+  text-align: center;
+}
+
+#carrito-container h2 {
+  color: #ff9900;
+  font-family: "Luminari", fantasy;
+  margin-bottom: 15px;
+  font-size: 1.8rem;
+}
+
+.carrito-preview {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+}
+
+.carrito-count {
+  position: absolute;
+  top: -10px;
+  right: -10px;
+  background: #ff5722;
+  color: white;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  font-size: 1.2rem;
+  border: 2px solid white;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+  animation: contadorCarrito 0.5s ease-in-out;
+}
+
+.carrito-count.actualizado {
+  animation: contadorCarrito 0.5s ease-in-out;
+}
+
+.carrito-button {
+  background: linear-gradient(90deg, #ffbf00 60%, #ffeeba 100%);
+  color: #6c3e00;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 30px;
+  font-size: 1.2rem;
+  font-weight: bold;
+  font-family: "Luminari", fantasy;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(255, 191, 0, 0.2);
+  transition: all 0.3s ease;
+  display: inline-block;
+}
+
+.carrito-button:hover {
+  background: linear-gradient(90deg, #ff9900 60%, #fff3cd 100%);
+  color: white;
+  transform: translateY(-3px);
+  box-shadow: 0 6px 15px rgba(255, 191, 0, 0.3);
+}
+
+/* Ventana modal del carrito */
+#carrito-modal {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.7);
+  z-index: 1000;
+  overflow: auto;
+}
+
+#carrito-checkbox:checked ~ #carrito-modal {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  animation: fadeIn 0.3s ease-out;
+}
+
+.carrito-modal-content {
+  background: #fff;
+  width: 90%;
+  max-width: 600px;
+  border-radius: 15px;
+  box-shadow: 0 5px 30px rgba(0, 0, 0, 0.3);
+  overflow: hidden;
+  animation: slideUp 0.4s ease-out;
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(50px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.carrito-header {
+  background: linear-gradient(90deg, #ffbf00 60%, #ffeeba 100%);
+  padding: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.carrito-header h2 {
+  color: white;
+  margin: 0;
+  font-size: 1.8rem;
+  text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+.close-carrito {
+  color: white;
+  font-size: 2rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.2s;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+}
+
+.close-carrito:hover {
+  background: rgba(255, 255, 255, 0.2);
+  transform: scale(1.1);
+}
+
+.carrito-body {
+  padding: 20px;
+  max-height: 60vh;
+  overflow-y: auto;
+}
+
+.carrito-items {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.carrito-item {
+  display: grid;
+  grid-template-columns: 60px 1fr auto auto;
+  gap: 15px;
+  align-items: center;
+  padding: 15px;
+  border-bottom: 1px solid #eee;
+  transition: background 0.2s;
+  animation: itemCarritoEntrada 0.4s ease-out;
+}
+
+.carrito-item:hover {
+  background: #f9f9f9;
+  animation: ingredienteCarrito 0.3s ease-in-out;
+}
+
+.carrito-item-img {
+  width: 50px;
+  height: 50px;
+  border-radius: 8px;
+  object-fit: cover;
+  border: 2px solid #ffbf00;
+}
+
+.carrito-item-details h3 {
+  margin: 0 0 5px 0;
+  font-size: 1.1rem;
+  color: #6c3e00;
+}
+
+.carrito-item-price {
+  color: #ff9900;
+  font-weight: bold;
+  margin: 0;
+}
+
+.carrito-item-quantity {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.quantity-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: none;
+  background: #ffbf00;
+  color: white;
+  font-weight: bold;
+  font-size: 1.2rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  animation: botonCantidad 0.2s ease-in-out;
+}
+
+.quantity-btn:hover {
+  background: #ff9900;
+  transform: scale(1.1);
+}
+
+.quantity-btn:active {
+  animation: botonCantidad 0.2s ease-in-out;
+}
+
+.quantity {
+  font-weight: bold;
+  font-size: 1.1rem;
+  min-width: 20px;
+  text-align: center;
+}
+
+.remove-item {
+  background: #ff5722;
+  color: white;
+  border: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  font-size: 1.2rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.remove-item:hover {
+  background: #e64a19;
+  transform: scale(1.1);
+}
+
+.carrito-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px;
+  background: #f5f5f5;
+  border-radius: 8px;
+  margin-top: 20px;
+}
+
+.carrito-total h3 {
+  margin: 0;
+  font-size: 1.3rem;
+  color: #6c3e00;
+}
+
+.total-price {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #ff9900;
+  margin: 0;
+}
+
+.carrito-footer {
+  padding: 20px;
+  display: flex;
+  justify-content: space-between;
+  background: #f9f9f9;
+  border-top: 1px solid #eee;
+}
+
+.clear-cart {
+  background: #f44336;
+  color: white;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.clear-cart:hover {
+  background: #d32f2f;
+}
+
+.checkout-btn {
+  background: #4caf50;
+  color: white;
+  border: none;
+  padding: 12px 30px;
+  border-radius: 8px;
+  font-weight: bold;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.checkout-btn:hover {
+  background: #388e3c;
+  transform: translateY(-2px);
+}
+
+.ingrediente-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+  padding: 10px;
+  background-color: #fffef0;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+
+.add-to-cart {
+  padding: 8px 12px;
+  border: none;
+  background-color: #ffbf00;
+  color: white;
+  font-weight: bold;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  animation: añadirAlCarrito 0.3s ease-in-out;
+}
+
+.add-to-cart:hover {
+  background-color: #ff9900;
+}
+
+.add-to-cart:active {
+  animation: añadirAlCarrito 0.3s ease-in-out;
+}
+
+#shop-freezer {
+  margin-top: 20px;
+  padding: 15px;
+  background-color: #e6f3ff;
+  border-radius: 8px;
+  border: 2px solid #4da6ff;
+}
+
+/* Arepa X Station */
+#arepa-x-station {
+  background: linear-gradient(120deg, #fff3cd 60%, #ffeeba 100%);
+  min-height: 80vh;
+  padding: 40px 0 100px 0;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding-bottom: 120px;
+}
+
+#arepa-x-logo {
+  height: 200px;
+  width: 200px;
+  margin-bottom: 0%;
+}
+
+#arepa-x-screen h1 {
+  font-family: "Luminari", fantasy;
+  color: #ff9900;
+  font-size: 2.8rem;
+  margin-bottom: 18px;
+  text-shadow: 1px 2px 8px #fff;
+  letter-spacing: 2px;
+}
+
+#arepa-x-screen h3 {
+  font-family: "Luminari", fantasy;
+  color: #ff9900;
+  font-size: 2.8rem;
+  margin-bottom: 18px;
+  text-shadow: 1px 2px 8px #fff;
+  letter-spacing: 2px;
+}
+
+
+
+
+#new-post {
+  background: #fffef0;
+  border-radius: 16px;
+  box-shadow: 0 2px 12px rgba(255, 191, 0, 0.1);
+  padding: 24px;
+  margin-bottom: 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  margin: 120px;
+}
+
+#new-post textarea {
+  border-radius: 10px;
+  border: 1.5px solid #ffbf00;
+  padding: 12px;
+  font-size: 1.1rem;
+  font-family: inherit;
+  resize: vertical;
+  min-height: 60px;
+  margin-bottom: 14px;
+  background: #fffbe6;
+}
+
+#post-button {
+  background: linear-gradient(90deg, #ffbf00 60%, #ffeeba 100%);
+  color: #6c3e00;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 0;
+  font-size: 1.1rem;
+  font-family: "Luminari", fantasy;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(255, 191, 0, 0.1);
+  transition: background 0.2s, color 0.2s;
+  margin-top: 4px;
+}
+
+#post-button:hover {
+  background: linear-gradient(90deg, #ff9900 60%, #fff3cd 100%);
+  color: #fff;
+}
+
+#arepa-x-feed {
+  width: 95%;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+#arepa-x-feed h2 {
+  color: #ff9900;
+  font-family: "Luminari", fantasy;
+  margin-bottom: 18px;
+  font-size: 2rem;
+}
+
+#post-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+#post-list li {
+  background: #fffef0;
+  border-radius: 16px;
+  box-shadow: 0 2px 12px rgba(255, 191, 0, 0.1);
+  margin-bottom: 22px;
+  padding: 22px 24px;
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+  transition: box-shadow 0.2s;
+}
+
+#post-list li:hover {
+  box-shadow: 0 6px 24px rgba(255, 191, 0, 0.18);
+}
+
+.user-profile-pick {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #ffbf00;
+  background: #fff3cd;
+}
+
+.post-content {
+  flex: 1;
+}
+
+.post-content h3 {
+  margin: 0 0 6px 0;
+  font-size: 1.1rem;
+  color: #ff9900;
+  font-family: "Luminari", fantasy;
+}
+
+.post-content h4 {
+  margin: 0 0 8px 0;
+  font-size: 1rem;
+  color: #6c3e00;
+  font-weight: bold;
+}
+
+.post-content p {
+  margin: 0;
+  font-size: 1.05rem;
+  color: #333;
+  font-family: "Segoe UI", sans-serif;
+}
+
+/* Nuevos estilos para Arepa X */
+.post {
+  position: relative;
+  animation: postEntrada 0.5s ease-out;
+}
+
+.post.trending {
+  border: 2px solid #ff6b35;
+  background: linear-gradient(135deg, #fffef0 0%, #fff8e1 100%);
+  box-shadow: 0 4px 20px rgba(255, 107, 53, 0.2);
+}
+
+.trending-badge {
+  background: linear-gradient(90deg, #ff6b35, #ff8a50);
+  color: white;
+  padding: 4px 8px;
+  border-radius: 12px;
+  font-size: 0.8rem;
+  font-weight: bold;
+  margin-left: 10px;
+  animation: trendingPulse 2s infinite;
+}
+
+.post-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.post-time {
+  color: #999;
+  font-size: 0.9rem;
+  margin-left: auto;
+}
+
+.post-actions {
+  display: flex;
+  gap: 15px;
+  margin-top: 15px;
+  padding-top: 15px;
+  border-top: 1px solid #eee;
+}
+
+.like-btn, .comment-btn, .share-btn {
+  background: none;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.9rem;
+  color: #666;
+}
+
+.like-btn:hover {
+  background: #ffe6e6;
+  color: #e74c3c;
+  transform: scale(1.05);
+}
+
+.comment-btn:hover {
+  background: #e6f3ff;
+  color: #3498db;
+  transform: scale(1.05);
+}
+
+.share-btn:hover {
+  background: #e8f5e8;
+  color: #27ae60;
+  transform: scale(1.05);
+}
+
+.like-btn.liked {
+  background: #ffe6e6;
+  color: #e74c3c;
+  animation: likeAnimation 0.5s ease-in-out;
+}
+
+.comment-btn.commented {
+  background: #e6f3ff;
+  color: #3498db;
+  animation: commentAnimation 0.5s ease-in-out;
+}
+
+.share-btn.shared {
+  background: #e8f5e8;
+  color: #27ae60;
+  animation: shareAnimation 0.5s ease-in-out;
+}
+
+.like-icon, .comment-icon, .share-icon {
+  font-size: 1.1rem;
+}
+
+.like-count, .comment-count {
+  font-weight: bold;
+}
+
+/* Animaciones para Arepa X */
+@keyframes postEntrada {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes trendingPulse {
+  0%, 100% {
+    box-shadow: 0 0 5px rgba(255, 107, 53, 0.5);
+  }
+  50% {
+    box-shadow: 0 0 15px rgba(255, 107, 53, 0.8);
+  }
+}
+
+@keyframes likeAnimation {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.2); }
+  100% { transform: scale(1); }
+}
+
+@keyframes commentAnimation {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+  100% { transform: scale(1); }
+}
+
+@keyframes shareAnimation {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+  100% { transform: scale(1); }
+}
+
+/* Responsive design para Arepa X */
+@media (max-width: 768px) {
+  #new-post {
+    margin: 60px 20px;
+    padding: 20px;
+  }
+  
+  #post-list li {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 18px;
+  }
+  
+  .post-actions {
+    justify-content: space-around;
+    width: 100%;
+  }
+  
+  .user-profile-pick {
+    width: 50px;
+    height: 50px;
+  }
+  
+  .post-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+  }
+  
+  .post-time {
+    margin-left: 0;
+  }
+  
+  /* Responsive para estación de masa */
+  #arepa-section {
+    flex-direction: column;
+    gap: 20px;
+  }
+  
+  .arepa, .freezer {
+    min-width: auto;
+    width: 100%;
+  }
+  
+  /* Responsive para hornillas */
+  .hornillas-container {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  /* Responsive para relleno */
+  #relleno-screen {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+  
+  #intercomunicador, #mesa-de-preparacion {
+    position: static;
+  }
+}
+
+@media (max-width: 480px) {
+  .ingredientes-list {
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  }
+  
+  .ingrediente-a-añadir {
+    padding: 10px;
+    min-height: 90px;
+  }
+  
+  .ingrediente-a-añadir img {
+    width: 35px;
+    height: 35px;
+  }
+  
+  .ingrediente-a-añadir p {
+    font-size: 0.8rem;
+  }
+  
+  .ingrediente-a-añadir button {
+    padding: 5px 10px;
+    font-size: 0.7rem;
+    min-width: 50px;
+  }
+  
+  /* Responsive para header */
+
+  #reloj, #saldo-disponible {
+    margin: 5px;
+    padding: 5px 10px;
+  }
+  
+  #hora-actual, #saldo-monto {
+    font-size: 1.5rem;
+    padding: 4px 12px;
+  }
+  
+  /* Responsive para footer */
+  .button-box {
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  
+  .order-button {
+    min-width: 90px;
+    font-size: 1rem;
+    padding: 0 15px;
+  }
+  
+  /* Responsive para hornillas */
+  .hornillas-container {
+    grid-template-columns: 1fr;
+  }
+  
+  .hornilla-item img {
+    width: 150px;
+    height: 150px;
+  }
+}
+
+/* Barra de fama */
+
+#fama {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: #faf7e6;
+  border-radius: 12px;
+  padding: 8px 18px;
+  box-shadow: 0 2px 8px rgba(255, 191, 0, 0.1);
+  margin: 0 10px;
+}
+
+
+
+.fama-barra-outer {
+  width: 160px;
+  height: 28px;
+  background: #ffeeba;
+  border-radius: 16px;
+  border: 2px solid #ffbf00;
+  overflow: hidden;
+  margin: 0 auto 8px auto;
+  box-shadow: 0 2px 8px rgba(255, 191, 0, 0.1);
+  position: relative;
+}
+
+.fama-barra-inner {
+  height: 100%;
+  background: linear-gradient(90deg, #ffbf00 60%, #ff9900 100%);
+  border-radius: 16px 0 0 16px;
+  transition: width 0.5s cubic-bezier(0.4, 2, 0.6, 1);
+  animation: famaCambio 0.6s ease-in-out;
+}
+
+#fama-porcentaje {
+  display: block;
+  text-align: center;
+  color: #ff9900;
+  font-weight: bold;
+  font-family: "Luminari", fantasy;
+  font-size: 1.1rem;
+  margin-top: -6px;
+}
+#fama h2 {
+  color: #ff9900;
+  font-family: "Luminari", fantasy;
+  font-size: 1.2rem;
+  margin-bottom: 2px;
+  letter-spacing: 1px;
+}
+
+
+
+/* Reloj */
+#reloj {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: #fffbe6;
+  border-radius: 12px;
+  padding: 8px 18px;
+  box-shadow: 0 2px 8px rgba(255, 191, 0, 0.1);
+  margin: 0 10px;
+}
+
+#reloj h2 {
+  color: #ff9900;
+  font-family: "Luminari", fantasy;
+  font-size: 1.2rem;
+  margin-bottom: 2px;
+  letter-spacing: 1px;
+}
+
+#hora-actual {
+  font-size: 2rem;
+  font-family: "Courier New", Courier, monospace;
+  color: #6c3e00;
+  background: #fff;
+  padding: 6px 24px;
+  border-radius: 8px;
+  box-shadow: 0 1px 4px rgba(255, 191, 0, 0.1);
+  letter-spacing: 3px;
+  margin-top: 2px;
+  font-weight: bold;
+  border: 2px solid #ffbf00;
+  transition: background 0.3s, color 0.3s;
+}
+
+/* Saldo disponible */
+#saldo-disponible {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: #fffbe6;
+  border-radius: 12px;
+  padding: 8px 18px;
+  box-shadow: 0 2px 8px rgba(255, 191, 0, 0.1);
+  margin: 0 10px;
+}
+
+#saldo-disponible h2 {
+  color: #ff9900;
+  font-family: "Luminari", fantasy;
+  font-size: 1.2rem;
+  margin-bottom: 2px;
+  letter-spacing: 1px;
+}
+
+#saldo-monto {
+  font-size: 2rem;
+  font-family: "Courier New", Courier, monospace;
+  color: #228b22;
+  background: #fff;
+  padding: 6px 24px;
+  border-radius: 8px;
+  box-shadow: 0 1px 4px rgba(255, 191, 0, 0.1);
+  margin-top: 2px;
+  font-weight: bold;
+  border: 2px solid #ffbf00;
+  transition: background 0.3s, color 0.3s;
+  animation: saldoCambio 0.6s ease-in-out;
+}
+
+#saldo-monto.cambio {
+  animation: saldoCambio 0.6s ease-in-out;
+}
+
+/*MASA STATION STYLES*/
+#masa-station {
+  align-items: center;
+  background: linear-gradient(135deg, #fff8dc 0%, #ffeaa7 100%);
+  padding: 20px;
+  border-radius: 12px;
+  min-height: 70vh;
+  padding-bottom: 120px;
+}
+
+#arepa-section {  
+  display: flex;
+  justify-content: center;
+  column-gap: 20px;
+  margin-bottom: 20px;
+}
+
+#masa-station img {
+  width: 150px;
+  height: auto;
+  object-fit: contain;
+  margin-bottom: 20px;
+}
+
+#trash-function {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-bottom: 20px;
+  padding: 10px;
+  background: rgba(255, 255, 255, 0.8);
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+#trash-function:hover {
+  background: rgba(255, 255, 255, 0.95);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  transform: translateY(-2px);
+}
+
+#trash-function img {
+  width: 30px;
+  height: 30px;
+  margin: 0;
+}
+
+#masa-station h1 {
+  font-size: 2.5rem;
+  text-align: center;
+  margin-bottom: 30px;
+  color: #8b4513;
+  font-family: "Luminari", fantasy;
+  text-shadow: 2px 2px 4px rgba(255, 255, 255, 0.8);
+}
+
+.masa-station-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  cursor: pointer;
+  box-shadow: 0 4px 8px rgba(255, 71, 87, 0.3);
+  transition: all 0.3s ease;
+}
+
+.delete-button:hover {
+  background: #ff3742;
+  transform: scale(1.1);
+}
+
+.arepa {
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border-radius: 12px;
+  padding: 20px;
+  align-items: center;
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  min-width: 300px;
+}
+
+.arepa h3 {
+  color: #8b4513;
+  font-family: "Luminari", fantasy;
+  font-size: 25px;
+  margin-bottom: 40px;
+}
+
+.masa-seleccionada {
+  background: #fffef0;
+  border-radius: 12px;
+  padding: 20px;
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  border: 2px solid #ddd;
+}
+
+.arepa img {
+  min-width: 200px;
+  height: auto;
+  margin-bottom: 30px;
+  border-radius: 50%;
+  border: 3px solid #ffbf00;
+}
+
+.arepa button {
+  background: #ffbf00;
+  color: #8b4513;
+  border: none;
+  padding: 10px 15px;
+  margin: 5px;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.arepa button:hover {
+  background: #ff9900;
+  color: white;
+  transform: translateY(-2px);
+}
+
+.freezer {
+  background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+  border-radius: 12px;
+  padding: 20px;
+  border: 3px solid #2196f3;
+  box-shadow: 0 4px 12px rgba(33, 150, 243, 0.2);
+  min-width: 300px;
+}
+
+.freezer-title {
+  color: #1976d2;
+  font-family: "Luminari", fantasy;
+  text-align: center;
+  margin-bottom: 15px;
+  font-size: 25px;
+}
+
+.masa-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.delete-button {
+  background: #ff4757;
+  color: white;
+  border: none;
+  border-radius: 50%;
+  width: 30px;
+  height: 30px;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.delete-button:hover {
+  background: #ff3742;
+  transform: scale(1.1);
+  box-shadow: 0 4px 8px rgba(255, 71, 87, 0.4);
+}
+
+.masa {
+  background: transparent;
+  margin-bottom: 10px;
+  padding: 15px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s ease;
+}
+
+.masa:hover {
+  transform: translateX(5px);
+}
+
+.select-masa {
+  background: #2196f3;
+  color: white;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background 0.3s ease;
+}
+
+.select-masa:hover {
+  background: #1976d2;
+}
+
+/* Estilos para el botón de inventario */
+.inventario-button {
+  background: linear-gradient(90deg, #ffbf00 60%, #ffeeba 100%);
+  color: #6c3e00;
+  border: none;
+  padding: 15px 25px;
+  border-radius: 30px;
+  font-size: 2rem;
+  font-weight: bold;
+  font-family: "Luminari", fantasy;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(255, 191, 0, 0.2);
+  transition: all 0.3s ease;
+  display: inline-block;
+}
+
+.inventario-button:hover {
+  background: linear-gradient(90deg, #ff9900 60%, #fff3cd 100%);
+  color: white;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(255, 191, 0, 0.3);
+}
+
+#inventario-preview {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/*COCINA STATION STYLES*/
+#cocina-station {
+  background: linear-gradient(135deg, #fff3e0 0%, #ffcc80 100%);
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+  min-height: 70vh;
+  padding-bottom: 120px;
+}
+
+#cocina-station h1 {
+  font-size: 2.5rem;
+  text-align: center;
+  margin-bottom: 20px;
+  color: #d84315;
+  font-family: "Luminari", fantasy;
+  text-shadow: 2px 2px 4px rgba(255, 255, 255, 0.8);
+}
+
+#fuego-screen h2 {
+  text-align: center;
+  color: #bf360c;
+  font-family: "Luminari", fantasy;
+  font-size: 2rem;
+  margin-bottom: 20px;
+}
+
+#fuego-screen h3 {
+  color: #d84315;
+  font-family: "Luminari", fantasy;
+  margin-bottom: 10px;
+  font-size: 1.2rem;
+}
+
+.hornilla {
+  border-radius: 50%;
+  margin: 10px 0;
+  border: none;
+  background: radial-gradient(circle, #ff9800 0%, #ff5722 100%);
+  width: 200px;
+  height: 200px;
+  object-fit: cover;
+}
+
+.hornillas-container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-gap: 15px;
+  margin-bottom: 20px;
+}
+
+.hornilla-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background-color: #bf360c;
+  border: 2px solid #d84315;
+  border-radius: 12px;
+  padding: 15px;
+  transition: all 0.3s ease;
+  min-height: 280px;
+}
+
+.hornilla-item.ocupada {
+  background-color: #ff5722;
+  border-color: #d84315;
+  animation: hornillaOcupada 1s infinite alternate;
+}
+
+.hornilla-item.lista {
+  background-color: #4caf50;
+  border-color: #388e3c;
+  animation: hornillaLista 1.5s infinite;
+}
+
+.hornilla-item img {
+  width: 200px;
+  height: 200px;
+  object-fit: contain;
+  margin: 10px;
+  border-radius: 50%;
+}
+
+#fuego-screen button {
+  background: #ff5722;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  margin: 5px;
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 0.9rem;
+  min-width: 120px;
+}
+
+#fuego-screen button:hover {
+  background: #d84315;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+#fuego-screen p {
+  color: #bf360c;
+  font-weight: bold;
+  margin: 8px 0;
+  font-size: 0.9rem;
+  background: rgba(255, 255, 255, 0.8);
+  padding: 5px 10px;
+  border-radius: 4px;
+}
+
+#mesa-cocina {
+  background-image: url(/images/mesaBackground.jpg);
+  min-height: 15px;
+  width: 100%;
+  margin-top: 20px;
+}
+
+#arepa-cocina {
+  width: 230px;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}
+
+/*RELLENO STATION STYLES*/
+#relleno-station {
+  background: linear-gradient(135deg, #f3e5f5 0%, #e1bee7 100%);
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+  min-height: 70vh;
+  padding-bottom: 120px;
+}
+
+#relleno-screen {
+  display: grid;
+  grid-template-columns: 300px 1fr 350px;
+  gap: 25px;
+  align-items: start;
+  max-width: 1400px;
+  margin: 0 auto;
+  min-height: 600px;
+}
+
+#relleno-screen h1 {
+  grid-column: 1 / -1;
+  font-size: 2.5rem;
+  text-align: center;
+  margin-bottom: 25px;
+  color: #7b1fa2;
+  font-family: "Luminari", fantasy;
+  text-shadow: 2px 2px 4px rgba(255, 255, 255, 0.8);
+}
+
+#intercomunicador {
+  background: linear-gradient(135deg, #fff 0%, #f8f9fa 100%);
+  border-radius: 15px;
+  padding: 25px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+  border: 3px solid #9c27b0;
+  text-align: center;
+  position: sticky;
+  top: 20px;
+  height: fit-content;
+  max-height: 500px;
+  overflow-y: auto;
+}
+
+#intercomunicador h2 {
+  color: #7b1fa2;
+  font-family: "Luminari", fantasy;
+  margin-bottom: 20px;
+  font-size: 1.4rem;
+}
+
+#intercomunicador h3 {
+  color: #8e24aa;
+  margin: 15px 0;
+  font-size: 1.1rem;
+}
+
+#intercomunicador p {
+  color: #666;
+  line-height: 1.5;
+  margin: 10px 0;
+}
+
+.arepa-pedido-img {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  margin: 15px 0;
+  border: 3px solid #9c27b0;
+  box-shadow: 0 4px 12px rgba(156, 39, 176, 0.3);
+}
+
+#grumpy-chef {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  margin-top: 15px;
+  border: 3px solid #9c27b0;
+}
+
+#lista-ingredientes {
+  background: linear-gradient(135deg, #fff 0%, #f8f9fa 100%);
+  border-radius: 15px;
+  padding: 25px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+  max-height: 600px;
+  overflow-y: auto;
+  border: 3px solid #9c27b0;
+}
+
+#lista-ingredientes h2 {
+  color: #7b1fa2;
+  font-family: "Luminari", fantasy;
+  text-align: center;
+  margin-bottom: 25px;
+  font-size: 1.4rem;
+  border-bottom: 2px solid #e1bee7;
+  padding-bottom: 10px;
+}
+
+.ingredientes-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 15px;
+}
+
+.ingrediente-a-añadir {
+  background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+  border-radius: 12px;
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  border: 2px solid #e1bee7;
+  transition: all 0.3s ease;
+  text-align: center;
+  min-height: 120px;
+}
+
+.ingrediente-a-añadir:hover {
+  background: linear-gradient(135deg, #f3e5f5 0%, #e1bee7 100%);
+  border-color: #9c27b0;
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(156, 39, 176, 0.2);
+}
+
+.ingrediente-a-añadir img {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  border: 2px solid #9c27b0;
+  object-fit: cover;
+}
+
+.ingrediente-a-añadir p {
+  margin: 0;
+  font-weight: bold;
+  color: #7b1fa2;
+  font-size: 0.9rem;
+}
+
+.ingrediente-a-añadir p:last-child {
+  color: #9c27b0;
+  font-size: 0.8rem;
+  font-weight: normal;
+}
+
+.ingrediente-a-añadir button {
+  background: linear-gradient(135deg, #9c27b0 0%, #7b1fa2 100%);
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: all 0.3s ease;
+  font-size: 0.9rem;
+  min-width: 80px;
+}
+
+.ingrediente-a-añadir button:hover {
+  background: linear-gradient(135deg, #7b1fa2 0%, #6a1b9a 100%);
+  transform: scale(1.05);
+  box-shadow: 0 4px 12px rgba(156, 39, 176, 0.4);
+}
+
+.ingrediente-a-añadir.ingrediente-añadido {
+  animation: ingredienteAñadido 0.5s ease-in-out;
+}
+
+@keyframes ingredienteAñadido {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.05); background: #e8f5e8; border-color: #4caf50; }
+  100% { transform: scale(1); }
+}
+
+#mesa-de-preparacion {
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(135deg, #fff 0%, #f8f9fa 100%);
+  border-radius: 15px;
+  padding: 25px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+  text-align: center;
+  border: 3px solid #9c27b0;
+  height: fit-content;
+  position: sticky;
+  margin: 15px;
+  top: 20px;
+  max-height: 500px;
+  overflow-y: auto;
+}
+
+#mesa-de-preparacion h2 {
+  color: #7b1fa2;
+  font-family: "Luminari", fantasy;
+  margin-bottom: 20px;
+  font-size: 1.4rem;
+}
+
+#utensilios {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+#mesa-de-preparacion img {
+  width: 80px;
+  height: 80px;
+  object-fit: cover;
+}
+
+#botones-mesa-preparacion {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+#mesa-de-preparacion button {
+  background: linear-gradient(135deg, #7b1fa2 0%, #6a1b9a 100%);
+  color: white;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 25px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 1rem;
+  min-width: 150px;
+}
+
+#mesa-de-preparacion button:hover {
+  background: linear-gradient(135deg, #6a1b9a 0%, #5e35b1 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(123, 31, 162, 0.4);
+}
+
+#mesa-de-preparacion.arepa-completada {
+  animation: arepaCompletada 0.8s ease-in-out;
+}
+
+@keyframes arepaCompletada {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.05); box-shadow: 0 0 30px rgba(76, 175, 80, 0.6); }
+  100% { transform: scale(1); }
+}
+
+/*REGISTRO STATION STYLES*/
+#registro-station {
+  background: linear-gradient(135deg, #fce4ec 0%, #f8bbd9 100%);
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+  min-height: 70vh;
+  padding-bottom: 120px;
+}
+
+#registro-screen h1 {
+  font-size: 2.5rem;
+  text-align: center;
+  margin-bottom: 30px;
+  color: #c2185b;
+  font-family: "Luminari", fantasy;
+  text-shadow: 2px 2px 4px rgba(255, 255, 255, 0.8);
+}
+
+#lista-pedidos-completados {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 20px;
+}
+
+#lista-pedidos-completados li {
+  background: #fff;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  border: 3px solid #e91e63;
+  display: grid;
+  grid-template-columns: auto 1fr auto 1fr auto;
+  gap: 15px;
+  align-items: center;
+  transition: transform 0.3s ease;
+}
+
+#lista-pedidos-completados li:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+#lista-pedidos-completados h3 {
+  color: #c2185b;
+  font-family: "Luminari", fantasy;
+  margin: 0;
+  font-size: 1.3rem;
+}
+
+#lista-pedidos-completados p {
+  margin: 5px 0;
+  font-weight: bold;
+  color: #880e4f;
+}
+
+#lista-pedidos-completados img {
+  width: auto;
+  height: 100px;
+  border-radius: 8px;
+  border: 2px solid #e91e63;
+}
+
+/*agrego animacion al chef*/
+#chef-img {
+  width: 120px;
+  height: auto;
+  animation: chef-bounce 1.2s infinite alternate;
+}
+
+@keyframes chef-bounce {
+  0% { transform: translateY(0);}
+  100% { transform: translateY(-18px);}
+}
+
+/* ===== ANIMACIONES PARA FUNCIONALIDADES DEL JUEGO ===== */
+
+/* Animación para clientes nuevos */
+@keyframes clienteEntrada {
+    0% {
+        opacity: 0;
+        transform: translateX(-100px) scale(0.8);
+    }
+    100% {
+        opacity: 1;
+        transform: translateX(0) scale(1);
+    }
+}
+
+.cliente {
+    animation: clienteEntrada 0.6s ease-out;
+}
+
+/* Animación para botón de pedido cuando se hace clic */
+@keyframes botonPedidoClick {
+    0% { transform: scale(1); }
+    50% { transform: scale(0.95); }
+    100% { transform: scale(1); }
+}
+
+.boton-pedido:active {
+    animation: botonPedidoClick 0.2s ease-in-out;
+}
+
+/* Animación para pedido tomado */
+@keyframes pedidoTomado {
+    0% { background-color: #ffbf00; }
+    50% { background-color: #4caf50; }
+    100% { background-color: #ffbf00; }
+}
+
+.boton-pedido.pedido-tomado {
+    animation: pedidoTomado 1s ease-in-out;
+}
+
+/* Animación para el intercomunicador cuando hay pedido */
+@keyframes intercomunicadorActivo {
+    0% { box-shadow: 0 0 0 rgba(156, 39, 176, 0.4); }
+    50% { box-shadow: 0 0 20px rgba(156, 39, 176, 0.8); }
+    100% { box-shadow: 0 0 0 rgba(156, 39, 176, 0.4); }
+}
+
+#intercomunicador.pedido-activo {
+    animation: intercomunicadorActivo 2s infinite;
+}
+
+/* Animación para añadir al carrito */
+@keyframes añadirAlCarrito {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+}
+
+.add-to-cart:active {
+    animation: añadirAlCarrito 0.3s ease-in-out;
+}
+
+/* Animación para el contador del carrito */
+@keyframes contadorCarrito {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.3); }
+    100% { transform: scale(1); }
+}
+
+.carrito-count.actualizado {
+    animation: contadorCarrito 0.5s ease-in-out;
+}
+
+/* Animación para items del carrito */
+@keyframes itemCarritoEntrada {
+    0% {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.carrito-item {
+    animation: itemCarritoEntrada 0.4s ease-out;
+}
+
+/* Animación para botones de cantidad */
+@keyframes botonCantidad {
+    0% { transform: scale(1); }
+    50% { transform: scale(0.9); }
+    100% { transform: scale(1); }
+}
+
+.quantity-btn:active {
+    animation: botonCantidad 0.2s ease-in-out;
+}
+
+/* Animación para masa seleccionada */
+@keyframes masaSeleccionada {
+    0% { 
+        transform: scale(1);
+        border: 3px solid transparent;
+        box-shadow: 0 0 0 rgba(255, 191, 0, 0);
+    }
+    50% { 
+        transform: scale(1.1);
+        border: 3px solid #ffbf00;
+        box-shadow: 0 0 20px rgba(255, 191, 0, 0.8);
+    }
+    100% { 
+        transform: scale(1);
+        border: 3px solid #ffbf00;
+        box-shadow: 0 0 15px rgba(255, 191, 0, 0.5);
+    }
+}
+
+.arepa.masa-seleccionada {
+    animation: masaSeleccionada 1s ease-in-out;
+    border: 3px solid #ffbf00;
+    box-shadow: 0 0 15px rgba(255, 191, 0, 0.5);
+}
+
+.arepa.masa-seleccionada img {
+    animation: masaSeleccionada 1s ease-in-out;
+}
+
+/* Animación para masa amasada */
+@keyframes masaAmasada {
+    0% { transform: rotate(0deg) scale(1); }
+    25% { transform: rotate(-10deg) scale(1.05); }
+    50% { transform: rotate(10deg) scale(1.1); }
+    75% { transform: rotate(-5deg) scale(1.05); }
+    100% { transform: rotate(0deg) scale(1); }
+}
+
+.arepa.masa-amasada {
+    animation: masaAmasada 2s ease-in-out;
+    border: 3px solid #4caf50;
+    box-shadow: 0 0 20px rgba(76, 175, 80, 0.6);
+}
+
+.arepa.masa-amasada img {
+    animation: masaAmasada 2s ease-in-out;
+}
+
+/* Animación para botones de masa seleccionados */
+@keyframes botonMasaSeleccionado {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+.select-masa.masa-seleccionada {
+    animation: botonMasaSeleccionado 0.5s ease-in-out;
+    background: #4caf50 !important;
+    color: white !important;
+    box-shadow: 0 0 10px rgba(76, 175, 80, 0.5);
+}
+
+/* Animación para el proceso de amasado */
+@keyframes procesoAmasado {
+    0% { transform: translateY(0); }
+    25% { transform: translateY(-5px); }
+    50% { transform: translateY(0); }
+    75% { transform: translateY(-3px); }
+    100% { transform: translateY(0); }
+}
+
+.arepa.amazando {
+    animation: procesoAmasado 0.8s ease-in-out infinite;
+}
+
+/* Efecto de resplandor para masa lista */
+@keyframes masaLista {
+    0% { box-shadow: 0 0 5px rgba(76, 175, 80, 0.3); }
+    50% { box-shadow: 0 0 20px rgba(76, 175, 80, 0.8); }
+    100% { box-shadow: 0 0 5px rgba(76, 175, 80, 0.3); }
+}
+
+.arepa.masa-lista {
+    animation: masaLista 1.5s infinite;
+    border: 3px solid #4caf50;
+}
+
+/* Animación para cambios de fama */
+@keyframes famaCambio {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+.fama-barra-inner.cambio {
+    animation: famaCambio 0.6s ease-in-out;
+}
+
+/* Animación para cambios de saldo */
+@keyframes saldoCambio {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+}
+
+#saldo-monto.cambio {
+    animation: saldoCambio 0.6s ease-in-out;
+}
+
+/* Animación para pausa */
+@keyframes pausaActiva {
+    0% { background-color: #ff5722; }
+    50% { background-color: #f44336; }
+    100% { background-color: #ff5722; }
+}
+
+#pause-button.pausado {
+    animation: pausaActiva 1s infinite;
+}
+
+/* Animación para notificaciones */
+@keyframes notificacion {
+    0% {
+        opacity: 0;
+        transform: translateY(-50px);
+    }
+    20% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+    80% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(-50px);
+    }
+}
+
+.notificacion {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: linear-gradient(90deg, #4caf50, #45a049);
+    color: white;
+    padding: 15px 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    z-index: 10000;
+    animation: notificacion 3s ease-in-out;
+    font-weight: bold;
+    font-family: "Luminari", fantasy;
+}
+
+/* Animación para errores */
+@keyframes error {
+    0% {
+        opacity: 0;
+        transform: translateY(-50px);
+    }
+    20% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+    80% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(-50px);
+    }
+}
+
+.notificacion.error {
+    background: linear-gradient(90deg, #f44336, #d32f2f);
+    animation: error 3s ease-in-out;
+}
+
+/* Animación para éxito */
+@keyframes exito {
+    0% {
+        opacity: 0;
+        transform: translateY(-50px);
+    }
+    20% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+    80% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(-50px);
+    }
+}
+
+.notificacion.exito {
+    background: linear-gradient(90deg, #4caf50, #45a049);
+    animation: exito 3s ease-in-out;
+}
+
+/* Estilos para las etiquetas de instrucción */
+.instruction-label {
+  color: #666;
+  font-size: 0.9em;
+  font-weight: normal;
+}
+/* Animación para progreso de cocción */
+@keyframes progresoCoccion {
+    0% { width: 0%; }
+    100% { width: 100%; }
+}
+
+.barra-progreso {
+    height: 4px;
+    background: #ddd;
+    border-radius: 2px;
+    overflow: hidden;
+    margin: 5px 0;
+}
+
+.barra-progreso-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #ff9800, #ff5722);
+    border-radius: 2px;
+    transition: width 0.3s ease;
+}
+
+/* Animación para ingredientes en el carrito */
+@keyframes ingredienteCarrito {
+    0% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    75% { transform: translateX(5px); }
+    100% { transform: translateX(0); }
+}
+
+.carrito-item:hover {
+    animation: ingredienteCarrito 0.3s ease-in-out;
+}
+
+/* Animación para botones de hornilla */
+@keyframes botonHornilla {
+    0% { transform: scale(1); }
+    50% { transform: scale(0.95); }
+    100% { transform: scale(1); }
+}
+
+.hornilla-item button:active {
+    animation: botonHornilla 0.2s ease-in-out;
+}
+
+/* Animación para el chef cuando hay pedidos */
+@keyframes chefActivo {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+    100% { transform: translateY(0); }
+}
+
+#chef-img.pedidos-pendientes {
+    animation: chefActivo 2s infinite;
+}
+
+/* Animación para el carrito cuando se actualiza */
+@keyframes carritoActualizado {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+}
+
+.carrito-icon.actualizado {
+    animation: carritoActualizado 0.5s ease-in-out;
+}
+
+/* Estilos del inventario modal */
+#inventario-modal {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.7);
+  z-index: 1000;
+  overflow: auto;
+}
+
+#inventario-checkbox:checked ~ #inventario-modal {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  animation: fadeIn 0.3s ease-out;
+}
+
+.inventario-modal-content {
+  background: #fff;
+  width: 90%;
+  max-width: 800px;
+  border-radius: 15px;
+  box-shadow: 0 5px 30px rgba(0, 0, 0, 0.3);
+  overflow: hidden;
+  animation: slideUp 0.4s ease-out;
+}
+
+.inventario-header {
+  background: linear-gradient(90deg, #ffbf00 60%, #ffeeba 100%);
+  padding: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.inventario-header h2 {
+  color: white;
+  margin: 0;
+  font-size: 1.8rem;
+  text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+.close-inventario {
+  color: white;
+  font-size: 2rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.2s;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+}
+
+.close-inventario:hover {
+  background: rgba(255, 255, 255, 0.2);
+  transform: scale(1.1);
+}
+
+.inventario-body {
+  padding: 20px;
+  max-height: 60vh;
+  overflow-y: auto;
+}
+
+.inventario-section {
+  margin-bottom: 30px;
+}
+
+.inventario-section h3 {
+  color: #6c3e00;
+  font-family: "Luminari", fantasy;
+  margin-bottom: 15px;
+  font-size: 1.3rem;
+  border-bottom: 2px solid #ffbf00;
+  padding-bottom: 5px;
+}
+
+.inventario-items {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 15px;
+}
+
+.inventario-item {
+  background: #fff;
+  border: 2px solid #ffbf00;
+  border-radius: 10px;
+  padding: 15px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  transition: all 0.3s ease;
+}
+
+.inventario-item:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 15px rgba(255, 191, 0, 0.2);
+}
+
+.inventario-item.sin-stock {
+  opacity: 0.5;
+  filter: grayscale(100%);
+  border-color: #ccc;
+}
+
+.inventario-item img {
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+.inventario-item-info h4 {
+  margin: 0 0 5px 0;
+  color: #6c3e00;
+  font-size: 1rem;
+}
+
+.inventario-item-info p {
+  margin: 0;
+  color: #ff9900;
+  font-weight: bold;
+  font-size: 0.9rem;
+}
+
+.inventario-footer {
+  padding: 20px;
+  display: flex;
+  justify-content: center;
+  background: #f9f9f9;
+  border-top: 1px solid #eee;
+}
+
+.debug-inventario {
+  background: #2196f3;
+  color: white;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.debug-inventario:hover {
+  background: #1976d2;
+}
+
+/* Estilos para arepas cocinadas en relleno */
+#arepas-cocinadas-section {
+  background: linear-gradient(135deg, #fff 0%, #f8f9fa 100%);
+  border-radius: 15px;
+  padding: 20px;
+  margin-bottom: 20px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  border: 3px solid #9c27b0;
+}
+
+#arepas-cocinadas-section h2 {
+  color: #7b1fa2;
+  font-family: "Luminari", fantasy;
+  text-align: center;
+  margin-bottom: 15px;
+  font-size: 1.3rem;
+}
+
+.arepas-cocinadas-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 15px;
+}
+
+.arepa-cocinada-item {
+  background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+  border-radius: 12px;
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  border: 2px solid #e1bee7;
+  transition: all 0.3s ease;
+  text-align: center;
+}
+
+.arepa-cocinada-item:hover {
+  background: linear-gradient(135deg, #f3e5f5 0%, #e1bee7 100%);
+  border-color: #9c27b0;
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(156, 39, 176, 0.2);
+}
+
+.arepa-cocinada-item img {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  border: 2px solid #9c27b0;
+  object-fit: cover;
+}
+
+.arepa-cocinada-item p {
+  margin: 0;
+  font-weight: bold;
+  color: #7b1fa2;
+  font-size: 0.9rem;
+}
+
+.arepa-cocinada-item p.cantidad {
+  color: #9c27b0;
+  font-size: 0.8rem;
+  font-weight: normal;
+}
+
+.arepa-cocinada-item button {
+  background: linear-gradient(135deg, #9c27b0 0%, #7b1fa2 100%);
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: all 0.3s ease;
+  font-size: 0.9rem;
+  min-width: 100px;
+}
+
+.arepa-cocinada-item button:hover {
+  background: linear-gradient(135deg, #7b1fa2 0%, #6a1b9a 100%);
+  transform: scale(1.05);
+  box-shadow: 0 4px 12px rgba(156, 39, 176, 0.4);
+}
+
+/* Animación para hornilla ocupada */
+@keyframes hornillaOcupada {
+  0% { 
+    background-color: #ff5722;
+    box-shadow: 0 0 10px rgba(255, 87, 34, 0.5);
+  }
+  100% { 
+    background-color: #e64a19;
+    box-shadow: 0 0 20px rgba(255, 87, 34, 0.8);
+  }
+}
+
+/* Animación para hornilla lista */
+@keyframes hornillaLista {
+  0% { 
+    background-color: #4caf50;
+    box-shadow: 0 0 10px rgba(76, 175, 80, 0.5);
+  }
+  50% { 
+    background-color: #66bb6a;
+    box-shadow: 0 0 20px rgba(76, 175, 80, 0.8);
+  }
+  100% { 
+    background-color: #4caf50;
+    box-shadow: 0 0 10px rgba(76, 175, 80, 0.5);
+  }
+}
+/* css para el mensaje de recordar comprar en el inventario */
+#order-message {
+  display: none;
+  margin-top: 10px;
+  padding: 8px 6px;
+  min-height: 28px;
+  color: #ff9900;
+  font-weight: bold;
+  font-size: 1.05rem;
+  background: #fffbe6;
+  border-radius: 8px;
+  text-align: center;
+  box-shadow: 0 1px 4px rgba(255, 191, 0, 0.08);
+}
+
+/* css del pop up de pausa */
+.modal-pausa {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0,0,0,0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 99999;
+}
+.modal-pausa-content {
+  background: #fffbe6;
+  border-radius: 16px;
+  padding: 32px 32px 24px 32px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.25);
+  max-width: 340px;
+  width: 90vw;
+  text-align: center;
+  font-family: 'Luminari', fantasy;
+}
+.modal-pausa-content h2 {
+  color: #ff9900;
+  margin-bottom: 18px;
+}
+.modal-pausa-content button {
+  background: linear-gradient(90deg, #ffbf00 60%, #ffeeba 100%);
+  color: #6c3e00;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 30px;
+  font-size: 1.1rem;
+  font-family: 'Luminari', fantasy;
+  font-weight: bold;
+  cursor: pointer;
+  margin: 10px 8px 0 8px;
+  box-shadow: 0 2px 8px rgba(255, 191, 0, 0.1);
+  transition: background 0.2s, color 0.2s;
+}
+.modal-pausa-content button:hover {
+  background: linear-gradient(90deg, #ff9900 60%, #fff3cd 100%);
+  color: #fff;
+}
+
+/* TALLER */
+
+/* Estilos para la información del cliente en la cola */
+.cliente-info {
+  border-radius: 3px;
+  background-color: white;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 10px;
+  text-align: center;
+}
+
+.cliente-info p {
+  font-style: 'Segoe UI', sans-serif;
+  margin: 3px 0;
+  font-size: 0.7rem;
+  color: #333;
+}
+
+.cliente-nombre {
+  font-weight: bold;
+  color: #6c3e00;
+  font-size: 0.9rem;
+}
+
+.cliente-tipo {
+  color: #555;
+}
+
+.cliente-paciencia {
+  width: 100%;
+  margin-top: 2px;
+}
+
+.paciencia-texto {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: bold;
+}
+
+.cliente-molestia {
+  font-weight: bold;
+  margin-top: 2px;
+}
+
+.cliente.molesto {
+  border: 2px solid #f44336;
+  background-color: #ffebee;
+}
+
+
+
+/* Estilos para el contenedor de estadísticas en el header */
+#estadisticas-container {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    max-height: 30px;
+    width: 100%;
+    margin-top: 7px;
+    grid-column: span 4; 
+    grid-row: 2; 
+}
+
+#estadisticas-container > div {
+    display: flex;
+    row-gap: 3px;
+    flex-direction: row;
+    background-color: #fff8e1;
+    border: 1px solid #ffbf00;
+    border-radius: 8px;
+    padding: 8px 15px;
+    text-align: center;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    min-width: 140px;
+    max-height: 20px;
+}
+
+#estadisticas-container h2 {
+    text-align: center;
+    font-size: 0.9em;
+    color: #6c3e00;
+    font-weight: bold;
+    text-shadow: none;
+    margin: 3px;
+}
+
+#estadisticas-container span {
+    font-size: 1.2em;
+    color: #ff9900;
+    font-weight: bold;
+}
+
+/* Ajustar los divs de saldo, reloj y fama para que estén en la primera fila */
+#saldo-disponible,
+#reloj,
+#fama,
+#inventario-preview { 
+    grid-row: 1;
+}

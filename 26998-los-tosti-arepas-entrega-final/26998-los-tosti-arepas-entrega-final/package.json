@@ -1,0 +1,15 @@
+{
+    "name": "my-html-project",
+    "version": "1.0.0",
+    "description": "A simple HTML project",
+    "main": "index.html",
+    "scripts": {
+      "start": "live-server"
+    },
+    "keywords": [],
+    "author": "",
+    "license": "ISC",
+    "devDependencies": {
+      "live-server": "^1.2.2"
+    }
+  }

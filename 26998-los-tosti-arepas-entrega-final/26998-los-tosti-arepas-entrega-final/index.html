@@ -1,0 +1,660 @@
+&<!DOCTYPE html>
+<html lang="es-VE">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Los Tostiarepas</title>
+    <link rel="stylesheet" href="styles/styles.css" />
+    <style>
+    .modal-instrucciones {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      width: 100vw;
+      height: 100vh;
+      background: rgba(0,0,0,0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+    }
+    .modal-instrucciones-content {
+      background: #fffbe6;
+      border-radius: 16px;
+      padding: 32px 32px 24px 32px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.25);
+      max-width: 420px;
+      width: 90vw;
+      text-align: center;
+      font-family: 'Luminari', fantasy;
+    }
+    .modal-instrucciones-content h2 {
+      color: #ff9900;
+      margin-bottom: 18px;
+    }
+    .modal-instrucciones-content ul {
+      text-align: left;
+      margin: 16px 0 16px 0;
+      padding-left: 18px;
+    }
+    .modal-instrucciones-content button {
+      background: linear-gradient(90deg, #ffbf00 60%, #ffeeba 100%);
+      color: #6c3e00;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 30px;
+      font-size: 1.1rem;
+      font-family: 'Luminari', fantasy;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 18px;
+      box-shadow: 0 2px 8px rgba(255, 191, 0, 0.1);
+      transition: background 0.2s, color 0.2s;
+    }
+    .modal-instrucciones-content button:hover {
+      background: linear-gradient(90deg, #ff9900 60%, #fff3cd 100%);
+      color: #fff;
+    }
+    </style>
+</head>
+<body>
+    <input type="checkbox" id="checkbox-jugar"/>
+    <section id="start-screen">
+    <h1 id="start-screen-title">Los Tostiarepas</h1>
+    <label for="checkbox-jugar" id="start-button">Jugar</label>
+
+    <form id="join-server">
+        <button type="submit" class="button-primary">Unirse</button>
+    </form> 
+
+    </section>
+
+    <div id="first-game-screen">
+        <!-- INPUTS DE NAVEGACIÓN (los botones) -->
+        <input type="radio" id="order-checkbox" name="selected-station" class="button-checkbox" checked>
+        <input type="radio" id="masa-checkbox" name="selected-station" class="button-checkbox">
+        <input type="radio" id="cook-checkbox" name="selected-station" class="button-checkbox">
+        <input type="radio" id="filling-checkbox" name="selected-station" class="button-checkbox">
+        <input type="radio" id="register-checkbox" name="selected-station" class="button-checkbox">
+        <input type="radio" id="arepa-x-checkbox" name="selected-station" class="button-checkbox">
+        <input type="radio" id="tienda-checkbox" name="selected-station" class="button-checkbox">
+        
+        <!-- Checkbox para controlar la visibilidad del carrito -->
+        <input type="checkbox" id="carrito-checkbox" class="button-checkbox">
+        
+        <!-- Checkbox para controlar la visibilidad del inventario -->
+        <input type="checkbox" id="inventario-checkbox" class="button-checkbox">
+
+        <!-- parte de arriba-->
+        <header>
+            <div id="saldo-disponible">
+                <h2>Caja</h2>
+                <span id="saldo-monto">$0</span>
+            </div>
+            <div id="reloj">
+                <h2>Reloj</h2>
+                <span id="hora-actual">00:00:00</span>
+            </div>
+            <div id="fama">
+                <h2>Fama</h2>
+                <div class="fama-barra-outer">
+                    <div class="fama-barra-inner" id="fama-barra-inner" style="width: 40%;"></div>
+                </div>
+                <span id="fama-porcentaje">40%</span>
+            </div>
+            <!-- Botón de inventario en el header -->
+            <div id="inventario-preview">
+                <label for="inventario-checkbox" class="inventario-button">📦 Inventario</label>
+            </div>
+            <!-- Estadisticas (paso 4 del taller)-->
+            <div id="estadisticas-container">
+                <div id="clientes-atendidos">
+                    <h2>Clientes Atendidos</h2>
+                    <span id="attended-customers-count">0</span>
+                </div>
+                <div id="clientes-no-atendidos">
+                    <h2>Clientes No Atendidos</h2>
+                    <span id="unattended-customers-count">0</span>
+                </div>
+                <div id="promedio-paciencia">
+                    <h2>Paciencia Promedio</h2>
+                    <span id="average-patience-percentage">0%</span>
+                </div>
+        </header>
+
+        <!-- parte del medio-->
+        <main>
+            <section id="order-station" class="station">
+                <aside id="order-preview">
+                    <h1>PEDIDO</h1>
+                    <img src="/" alt="pedido actual img">
+                    <p>instrucciones pedido</p>
+                    <div id="order-message">Recuerda comprar tus ingredientes primero, ve a la tienda</div>
+                    <button id="boton-despachar" type="button" style="display: none;">Despachar Cliente</button>
+                </aside>
+            <!-- order station-->
+                <div id="order-box">
+                    <div id="order-station-row">
+                        <div id="chef">
+                            <img src="images/chef.png" alt="chef img" id="chef-img"/>
+                        </div>
+                        <div id="lista-clientes">
+                            <ul class="lista-clientes">
+                                <li id="mensaje-cola-vacia" style="display: none;">La cola esta vacia</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <label for="tienda-checkbox" id="puerta-tienda" class="order-button">entrar a la tienda</label>
+
+            <!-- tienda station -->
+            <section id="tienda-station" class="station">
+                <h1>TIENDA</h1>
+                <label for="order-checkbox" class="order-button">← Volver a clientes</label>
+                
+                <div id="tienda">
+                    <div id="carrito-container">
+                        <h2>Carrito de compra</h2>
+                        <div class="carrito-preview">
+                            <img src="images/carrito.png" alt="Carrito de compras" class="carrito-img" />
+                            <div class="carrito-icon">
+                                <span class="carrito-count">0</span>
+                            </div>
+                            <label for="carrito-checkbox" class="carrito-button">Ver carrito</label>
+                        </div>
+                    </div>
+                
+                    <div id="ingredientes">
+                        <h2>INGREDIENTES</h2>
+                        
+                        <div class="ingrediente-item">
+                            <img src="images/harinaPan.png" alt="harina pan img"/>
+                            <p class="texto ingrediente">Harina pan</p>
+                            <button class="add-to-cart" type="button">añadir al carrito</button>
+                        </div>
+
+                        <div class="ingrediente-item">
+                            <img src="images/harinaIntegral.png" alt="harina integral img"/>
+                            <p class="texto ingrediente">Harina integral</p>
+                            <button class="add-to-cart" type="button">añadir al carrito</button>
+                        </div>
+
+                        <div class="ingrediente-item">
+                            <img src="images/mayonesa.png.png" alt="mayonesa img"/>
+                            <p class="texto ingrediente">mayonesa</p>
+                            <button class="add-to-cart" type="button">añadir al carrito</button>
+                        </div>
+
+                        <div class="ingrediente-item">
+                            <img src="images/arroz.png" alt="arroz img"/>
+                            <p class="texto ingrediente">arroz</p>
+                            <button class="add-to-cart" type="button">añadir al carrito</button>
+                        </div>
+
+                        <div class="ingrediente-item">
+                            <img src="images/salsaPicante.png.png" alt="spicy img"/>
+                            <p class="texto ingrediente">spicy</p>
+                            <button class="add-to-cart" type="button">añadir al carrito</button>
+                        </div>
+
+                        <div class="ingrediente-item">
+                            <img src="images/tomate.png" alt="tomate img"/>
+                            <p class="texto ingrediente">tomate</p>
+                            <button class="add-to-cart" type="button">añadir al carrito</button>
+                        </div>
+
+                        <div class="ingrediente-item">
+                            <img src="images/mantequilla.png" alt="mantequilla img"/>
+                            <p class="texto ingrediente">mantequilla</p>
+                            <button class="add-to-cart" type="button">añadir al carrito</button>
+                        </div>
+
+                        <div class="ingrediente-item">
+                            <img src="images/platanoMaduro.png" alt="platano maduro img"/>
+                            <p class="texto ingrediente">platano maduro</p>
+                            <button class="add-to-cart" type="button">añadir al carrito</button>
+                        </div>
+                    </div>
+                        
+                    <div id="shop-freezer">
+                        <h2>FREEZER (INGREDIENTES FRÍOS)</h2>
+                        
+                        <div class="ingrediente-item">
+                            <img src="images/jamon.png" alt="jamon img"/>
+                            <p class="texto ingrediente">jamon</p>
+                            <button class="add-to-cart" type="button">añadir al carrito</button>
+                        </div>
+                        <div class="ingrediente-item">
+                            <img src="images/caraota.png" alt="caraota img"/>
+                            <p class="texto ingrediente">caraotas negras</p>
+                            <button class="add-to-cart" type="button">añadir al carrito</button>
+                        </div>
+                        <div class="ingrediente-item">
+                            <img src="images/quesoAmarillo.png" alt="queso amarillo img"/>
+                            <p class="texto ingrediente">queso amarillo</p>
+                            <button class="add-to-cart" type="button">añadir al carrito</button>
+                        </div>
+
+                        <div class="ingrediente-item">
+                            <img src="images/quesoGuayanes.png" alt="queso guayanes img"/>
+                            <p class="texto ingrediente">queso guayanés</p>
+                            <button class="add-to-cart" type="button">añadir al carrito</button>
+                        </div>
+
+                        <div class="ingrediente-item">
+                            <img src="images/queso.png" alt="queso img"/>
+                            <p class="texto ingrediente">queso blanco</p>
+                            <button class="add-to-cart" type="button">añadir al carrito</button>
+                        </div>
+
+                        <div class="ingrediente-item">
+                            <img src="images/pollo.png" alt="pollo img"/>
+                            <p class="texto ingrediente">pollo</p>
+                            <button class="add-to-cart" type="button">añadir al carrito</button>
+                        </div>
+
+                        <div class="ingrediente-item">
+                            <img src="images/CarneMechada.png" alt="carne mechada img"/>
+                            <p class="texto ingrediente">carne mechada</p>
+                            <button class="add-to-cart" type="button">añadir al carrito</button>
+                        </div>
+
+                        <div class="ingrediente-item">
+                            <img src="images/aguacate.png.png" alt="aguacate img"/>
+                            <p class="texto ingrediente">aguacate</p>
+                            <button class="add-to-cart" type="button">añadir al carrito</button>
+                        </div>
+
+                        <div class="ingrediente-item">
+                            <img src="images/huevos.png" alt="huevo revuelto img"/>
+                            <p class="texto ingrediente">huevo revuelto</p>
+                            <button class="add-to-cart" type="button">añadir al carrito</button>
+                        </div>
+
+                        <div class="ingrediente-item">
+                            <img src="images/pernil.png" alt="pernil img"/>
+                            <p class="texto ingrediente">carne asada</p>
+                            <button class="add-to-cart" type="button">añadir al carrito</button>
+                        </div>
+                    </div>
+                </div>
+                
+                
+            </section>
+
+            <!-- masa station-->
+            <section id="masa-station" class="station">
+                <h1>MASA</h1>
+                <div id="arepa-section">
+                    <div class="arepa">
+                        <h3>Arepa en preparación</h3>
+                        <img src="images/bowlVacio.png" alt="masa img"/>
+                        <button type="button">amasar</button>
+                        <button type="button">guardar masa</button>
+                    </div>
+                    <aside class="freezer">
+                        <h2 class="freezer-title">FREEZER</h2>
+                        <ul class="masa-list">
+                            <li class="masa">
+                                <button class="select-masa" type="button">Masa de Harina pan</button>
+                                <img src="images/masa-harina.PNG" alt="plato masa img"/>
+                            </li>
+                            <li class="masa">
+                                <button class="select-masa" type="button">Masa Integral</button>
+                                <img src="images/masa-integral.PNG" alt="plato masa integral img"/>
+                            </li>
+                        </ul>
+                    </aside>
+                </div>
+            </section>
+
+            <!-- cocina station-->
+            <section id="cocina-station" class="station">
+                <h1>COCINA</h1>
+                <div id="fuego-screen">
+                    <h2>PLANCHA</h2>
+                    <div class="hornillas-container">
+                        <div class="hornilla-item">
+                                <img class="hornilla" src="images/hornilla.png" alt="hornilla img" />
+                                <button type="button">colocar masa</button>
+                                <p>barra de tiempo</p>
+                                <button type="button">sacar arepa</button>
+                            </div>
+                        <div class="hornilla-item">
+                                <img class="hornilla" src="images/hornilla.png" alt="hornilla img"/>
+                                <button type="button">colocar masa</button>
+                                <p>barra de tiempo</p>
+                                <button type="button">sacar arepa</button>
+                            </div>
+                        <div class="hornilla-item">
+                                <img class="hornilla" src="images/hornilla.png" alt="hornilla img"/>
+                                <button type="button">colocar masa</button>
+                                <p>barra de tiempo</p>
+                                <button type="button">sacar arepa</button>
+                            </div>
+                    </div>
+                    <div id="mesa-cocina">
+                        <img id="arepa-cocina" src="images/platoVacio.png" alt="masa amasada img"/>
+                    </div>
+                </div>
+            </section>
+
+            <!-- relleno station-->
+            <section id="relleno-station" class="station">
+                <div id="relleno-screen">
+                    <h1>RELLENO</h1>
+
+                    <aside id="intercomunicador">
+                        <h2>Intercomunicador</h2>
+                        <h3>pedido actual</h3>
+                        <img class="arepa-pedido-img" src="images/arepaObjetivo.png" alt="arepa objetivo img"/>
+                        <p>instrucciones de relleno</p>
+                        <img id="grumpy-chef" src="images/chefGrunon.png" alt="cocinero gruñon img"/>
+                    </aside>
+
+                    <div id="arepas-cocinadas-section">
+                        <h2>Arepas Cocinadas Disponibles</h2>
+                        <div class="arepas-cocinadas-list">
+                            <div class="arepa-cocinada-item" data-tipo="Arepa de Harina pan">
+                                <img src="images/arepas.png" alt="Arepa de Harina pan"/>
+                                <p>Arepa de Harina pan</p>
+                                <p class="cantidad">cantidad: 0</p>
+                                <button type="button">Seleccionar</button>
+                            </div>
+                            <div class="arepa-cocinada-item" data-tipo="Arepa de Harina integral">
+                                <img src="images/arepas.png" alt="Arepa de Harina integral"/>
+                                <p>Arepa de Harina integral</p>
+                                <p class="cantidad">cantidad: 0</p>
+                                <button type="button">Seleccionar</button>
+                            </div>
+                        </div>
+                        <div id="mesa-de-preparacion">
+                            <h2>Mesa de Preparacion</h2>
+                            <div id="utensilios">
+                                <img id="arepa-preparacion-img" src="images/arepas.png" alt="arepa cocinada img"/>
+                                <img src="images/cuchillo.png" alt="cuchillo img"/>
+                            </div>
+                            <div id="botones-mesa-preparacion">
+                                <button type="button">terminar arepa</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="lista-ingredientes">
+                        <h2>Ingredientes</h2>
+                        <ul class="ingredientes-list">
+                            <li class="ingrediente-a-añadir">
+                                <p>pollo</p>
+                                <img src="images/pollo.png" alt="pollo img"/>
+                                <button type="button">Añadir</button>
+                            </li>
+                                <li class="ingrediente-a-añadir">
+                                <p>caraotas negras</p>
+                                <img src="images/caraota.png" alt="caraota img"/>
+                                <button type="button">Añadir</button>
+                            </li>
+                            <li class="ingrediente-a-añadir">
+                                <p>mayonesa</p>
+                                <img src="images/mayonesa.png.png" alt="mayonesa img"/>
+                                <button type="button">Añadir</button>
+                            </li>
+                            <li class="ingrediente-a-añadir">
+                                <p>spicy</p>
+                                <img src="images/salsaPicante.png.png" alt="spicy img"/>
+                                <button type="button">Añadir</button>
+                            </li>
+                            <li class="ingrediente-a-añadir">
+                                <p>tomate</p>
+                                <img src="images/tomate.png" alt="tomate img"/>
+                                <button type="button">Añadir</button>
+                            </li>
+                            <li class="ingrediente-a-añadir">
+                                <p>arroz</p>
+                                <img src="images/arroz.png" alt="arroz img"/>
+                                <button type="button">Añadir</button>
+                            </li>
+                            <li class="ingrediente-a-añadir">
+                                <p>mantequilla</p>
+                                <img src="images/mantequilla.png" alt="mantequilla img"/>
+                                <button type="button">Añadir</button>
+                            </li>
+                            <li class="ingrediente-a-añadir">
+                                <p>platano maduro</p>
+                                <img src="images/platanoMaduro.png" alt="platano maduro img"/>
+                                <button type="button">Añadir</button>
+                            </li>
+                            <li class="ingrediente-a-añadir">
+                                <p>jamon</p>
+                                <img src="images/jamon.png" alt="jamon img"/>
+                                <button type="button">Añadir</button>
+                            </li>
+                            <li class="ingrediente-a-añadir">
+                                <p>queso amarillo</p>
+                                <img src="images/quesoAmarillo.png" alt="queso amarillo img"/>
+                                <button type="button">Añadir</button>
+                            </li>
+                            <li class="ingrediente-a-añadir">
+                                <p>queso guayanes</p>
+                                <img src="images/quesoGuayanes.png" alt="queso guayanés img"/>
+                                <button type="button">Añadir</button>
+                            </li>
+                            <li class="ingrediente-a-añadir">
+                                <p>queso blanco</p>
+                                <img src="images/queso.png" alt="queso img"/>
+                                <button type="button">Añadir</button>
+                            </li>
+                            <li class="ingrediente-a-añadir">
+                                <p>carne mechada</p>
+                                <img src="images/CarneMechada.png" alt="carne mechada img"/>
+                                <button type="button">Añadir</button>
+                            </li>
+                            <li class="ingrediente-a-añadir">
+                                <p>aguacate</p>
+                                <img src="images/aguacate.png.png" alt="aguacate img"/>
+                                <button type="button">Añadir</button>
+                            </li>
+                            <li class="ingrediente-a-añadir">
+                                <p>huevo revuelto</p>
+                                <img src="images/huevos.png" alt="huevo revuelto img"/>
+                                <button type="button">Añadir</button>
+                            </li>
+                            <li class="ingrediente-a-añadir">
+                                <p>carne asada</p>
+                                <img src="images/pernil.png" alt="pernil img"/>
+                                <button type="button">Añadir</button>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    
+                </div>
+            </section>
+
+            <!-- registro station-->
+            <section id="registro-station" class="station">
+                <div id="registro-screen">
+                    <h1>REGISTRO</h1>
+                    <ul id="lista-pedidos-completados">
+                    </ul>
+                </div>
+            </section>
+
+            <!-- arepa x station-->
+            <section id="arepa-x-station" class="station">
+                <div id="arepa-x-screen">
+
+                    <img id="arepa-x-logo" src="images/arepaXLogo.jpg" alt="arepa x logo">
+                    
+                    <div id="new-post">
+                        <h3>Crear nuevo post:</h3>
+                        <textarea id="post-text" placeholder="Que esta pasando con tus arepas?"></textarea>
+                        <button id="post-button" type="button">Post Arepa X</button>
+                    </div>
+                
+                    <div id="arepa-x-feed">
+                        <h2>Post Recientes:</h2>
+                        <ul id="post-list">
+                            <li>
+                                <img class="user-profile-pick" src="images/profilePic.jpg" alt="foto-de-perfil"/>
+                                <div class="post-content">
+                                    <h3>Post 1</h3>
+                                    <h4>Nombre de usuario</h4>
+                                    <p>hoy probe una reina pepeada en los tostiarepas, estaba increible!</p>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Añade el modal del carrito aquí -->
+
+        
+        <!-- Ventana modal del carrito -->
+        <div id="carrito-modal">
+            <div class="carrito-modal-content">
+                <div class="carrito-header">
+                    <h2>Tu Carrito de Compras</h2>
+                    <label for="carrito-checkbox" class="close-carrito">&times;</label>
+                </div>
+                <div class="carrito-body">
+                    <ul class="carrito-items">
+                        <!-- Los items se añadirán dinámicamente con JavaScript -->
+                        <li class="carrito-item">
+                            <img src="#" alt="Harina pan" class="carrito-item-img">
+                            <div class="carrito-item-details">
+                                <h3>Harina pan</h3>
+                                <p class="carrito-item-price">$2.50</p>
+                            </div>
+                            <div class="carrito-item-quantity">
+                                <button class="quantity-btn decrease">-</button>
+                                <span class="quantity">1</span>
+                                <button class="quantity-btn increase">+</button>
+                            </div>
+                            <button class="remove-item">&times;</button>
+                        </li>
+                        <li class="carrito-item">
+                            <img src="#" alt="Queso" class="carrito-item-img">
+                            <div class="carrito-item-details">
+                                <h3>Queso</h3>
+                                <p class="carrito-item-price">$3.75</p>
+                            </div>
+                            <div class="carrito-item-quantity">
+                                <button class="quantity-btn decrease">-</button>
+                                <span class="quantity">2</span>
+                                <button class="quantity-btn increase">+</button>
+                            </div>
+                            <button class="remove-item">&times;</button>
+                        </li>
+                    </ul>
+                    <div class="carrito-total">
+                        <h3>Total:</h3>
+                        <p class="total-price">$10.00</p>
+                    </div>
+                </div>
+                <div class="carrito-footer">
+                    <button class="clear-cart">Vaciar carrito</button>
+                    <button class="checkout-btn">Comprar</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Ventana modal del inventario -->
+        <div id="inventario-modal">
+            <div class="inventario-modal-content">
+                <div class="inventario-header">
+                    <h2>📦 Tu Inventario</h2>
+                    <label for="inventario-checkbox" class="close-inventario">&times;</label>
+                </div>
+                <div class="inventario-body">
+                    <div class="inventario-section">
+                        <h3>🥖 Ingredientes Básicos</h3>
+                        <div class="inventario-items" id="ingredientes-basicos">
+                            <!-- Se llenará dinámicamente -->
+                        </div>
+                    </div>
+                    <div class="inventario-section">
+                        <h3>🧊 Ingredientes del Freezer</h3>
+                        <div class="inventario-items" id="ingredientes-freezer">
+                            <!-- Se llenará dinámicamente -->
+                        </div>
+                    </div>
+                    <div class="inventario-section">
+                        <h3>🍞 Masas Preparadas</h3>
+                        <div class="inventario-items" id="masas-preparadas">
+                            <!-- Se llenará dinámicamente -->
+                        </div>
+                    </div>
+                </div>
+                <div class="inventario-footer">
+                    <button class="debug-inventario">Debug: Mostrar en Consola</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- parte de abajo-->
+        <footer>
+            <nav id="botones-inferiores" class="button-box">
+                <button id="pause-button" class="order-button">II</button>
+                <label for="order-checkbox" class="order-button">ORDER STATION</label>
+                <label for="masa-checkbox" class="order-button">MASA</label>
+                <label for="cook-checkbox" class="order-button">COCINAR</label>
+                <label for="filling-checkbox" class="order-button">RELLENO</label>
+                <label for="register-checkbox" class="order-button">REGISTRO</label>
+                <label for="arepa-x-checkbox" class="order-button">AX</label>
+                <label for="tienda-checkbox" class="order-button">TIENDA</label>
+            </nav>
+        </footer>
+    </div>
+
+    <script src="scripts/script.js"></script>
+
+
+    <!-- Modal de instrucciones -->
+    <div id="modal-instrucciones" class="modal-instrucciones" style="display:none;">
+        <div class="modal-instrucciones-content">
+            <h2>¡Bienvenido a Los Tostiarepas!</h2>
+            <p><strong>Objetivo:</strong> Atiende a los clientes, prepara arepas según sus pedidos, gana dinero y fama, y haz crecer tu restaurante.</p>
+            <ul>
+                <li><strong>1. Ordena ingredientes en la tienda</strong> para poder preparar masas y rellenos.</li>
+                <li><strong>2. Prepara la masa</strong> en la estación de masa, amásala y guárdala en el freezer.</li>
+                <li><strong>3. Cocina la masa</strong> en la plancha hasta que esté lista.</li>
+                <li><strong>4. Rellena la arepa</strong> con los ingredientes correctos según el pedido del cliente.</li>
+                <li><strong>5. Entrega la arepa</strong> y gana dinero y fama. ¡No te equivoques!</li>
+                <li><strong>6. Usa Arepa X</strong> para publicar y ganar fama extra.</li>
+            </ul>
+            <p>¡Compra solo lo necesario y administra bien tu inventario!</p>
+            <button id="cerrar-instrucciones" type="button">Comenzar</button>
+        </div>
+    </div>
+    <script>
+    // Mostrar instrucciones al darle a Jugar
+    const startButton = document.getElementById('start-button');
+    const modalInstrucciones = document.getElementById('modal-instrucciones');
+    const cerrarInstrucciones = document.getElementById('cerrar-instrucciones');
+    const checkboxJugar = document.getElementById('checkbox-jugar');
+
+    if (startButton && modalInstrucciones && cerrarInstrucciones && checkboxJugar) {
+        startButton.addEventListener('click', function(e) {
+            setTimeout(() => {
+                modalInstrucciones.style.display = 'flex';
+            }, 100); // Espera a que se oculte la pantalla de inicio
+        });
+        cerrarInstrucciones.addEventListener('click', function() {
+            modalInstrucciones.style.display = 'none';
+        });
+    }
+    </script>
+    <div id="pause-modal" class="modal-pausa" style="display:none;">
+        <div class="modal-pausa-content">
+            <h2>Juego en Pausa</h2>
+            <button id="btn-reiniciar-juego" type="button">Reiniciar juego</button>
+            <button id="btn-continuar-juego" type="button">Continuar</button>
+        </div>
+    </div>
+</body>
+</html>
+
+
+
